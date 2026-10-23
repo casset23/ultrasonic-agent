@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('ultrasonicAgent', {
+  writeClipboard: (text) => ipcRenderer.invoke('clipboard:write', text),
+  pasteReport: (payload) => ipcRenderer.invoke('clicker:paste-report', payload),
+  testConfirmPoint: () => ipcRenderer.invoke('clicker:test-confirm-point'),
+  openHospitalMockWindow: () => ipcRenderer.invoke('window:open-hospital-mock'),
+  openClickerSettingsWindow: () => ipcRenderer.invoke('window:open-clicker-settings'),
+  minimizeToFloatingWindow: () => ipcRenderer.invoke('window:minimize-to-floating'),
+  restoreFromFloatingWindow: () => ipcRenderer.invoke('window:restore-from-floating'),
+  moveFloatingWindow: (payload) => ipcRenderer.invoke('window:move-floating', payload),
+  listTemplates: (payload) => ipcRenderer.invoke('templates:list', payload),
+  searchTemplates: (payload) => ipcRenderer.invoke('templates:search', payload),
+  loadClickerConfig: () => ipcRenderer.invoke('clicker-config:load'),
+  saveClickerConfig: (payload) => ipcRenderer.invoke('clicker-config:save', payload),
+  listClickerProfiles: () => ipcRenderer.invoke('clicker-profiles:list'),
+  saveClickerProfile: (payload) => ipcRenderer.invoke('clicker-profiles:save', payload),
+  selectClickerProfile: (profileName) => ipcRenderer.invoke('clicker-profiles:select', profileName),
+  captureMousePosition: () => ipcRenderer.invoke('clicker:capture-mouse-position'),
+  bindWindowFromCursor: () => ipcRenderer.invoke('clicker:bind-window-from-cursor'),
+  detectTargetWindow: (payload) => ipcRenderer.invoke('clicker:detect-window', payload),
+  generateReport: (payload) => ipcRenderer.invoke('report:generate', payload),
+  createXfyunConnection: () => ipcRenderer.invoke('xfyun:create-connection'),
+  appendXfyunDebugLog: (entry) => ipcRenderer.invoke('xfyun:debug-log:append', entry),
+  clearXfyunDebugLog: () => ipcRenderer.invoke('xfyun:debug-log:clear'),
+});

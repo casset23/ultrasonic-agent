@@ -1,6 +1,6 @@
-@"
 node_modules/
 dist/
+dist-electron/
 build/
 out/
 .env
@@ -12,4 +12,25 @@ Thumbs.db
 .idea/
 __pycache__/
 *.pyc
-"@ | Set-Content -Encoding UTF8 .gitignore
+
+data/clicker-detect-config.json
+data/clicker-runtime.json
+data/last-*.json
+data/last-pyautogui-clicks.json
+
+# Credentials and local automation state
+.env.*
+!.env.example
+data/xfyun-config.json
+data/clicker-config.json
+data/clicker-profiles.json
+data/*.db
+data/template-import-report.json
+data/last-*.json
+
+work/
+.pytest_cache/
+/data/
+!/data/
+/data/*
+!/data/ultrasound-templates.json

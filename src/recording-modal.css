@@ -1,0 +1,94 @@
+
+.recording-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(8px);
+}
+
+.recording-modal {
+  width: min(1040px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 24px;
+}
+
+.recording-modal-header,
+.recording-live-head,
+.recording-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recording-live-card,
+.recording-script-card {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: rgba(248, 250, 252, 0.88);
+  padding: 18px;
+}
+
+.recording-live-card {
+  margin-top: 18px;
+}
+
+.recording-modal-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.recording-wave-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: #475569;
+}
+
+.recording-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.08);
+  animation: recordingPulse 1.3s infinite ease-in-out;
+}
+
+.recording-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.recording-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.recording-live-textarea,
+.recording-script-card textarea {
+  width: 100%;
+  min-height: 220px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  padding: 14px 16px;
+  resize: vertical;
+  background: #fff;
+}
+
+.recording-checklist {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #475569;
+  line-height: 1.8;
+}
+
+@keyframes recordingPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.45; }
+  50% { transform: scale(1.18); opacity: 1; }
+}

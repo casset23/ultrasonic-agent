@@ -1,0 +1,13 @@
+{
+  "templates": [
+    {
+      "sourceTemplateId": "DEMO-001",
+      "examCode": "DEMO",
+      "name": "演示模板",
+      "description": "演示所见：请填写医生口述内容。",
+      "impression": "演示结论：须经医生审核。",
+      "suggestion": "仅用于软件流程演示。",
+      "columns": []
+    }
+  ]
+}
