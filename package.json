@@ -9,6 +9,7 @@
     "dev": "concurrently \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
     "dev:auto": "node scripts/run-auto-demo.cjs",
     "build": "tsc --noEmit && vite build",
+    "test": "node --test tests/*.test.mjs && node scripts/check-demo.cjs",
     "preview": "vite preview"
   },
   "dependencies": {

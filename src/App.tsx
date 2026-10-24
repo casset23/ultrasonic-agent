@@ -870,7 +870,7 @@ export function App() {
         <div>
           <p className="eyebrow">v1.0 MVP</p>
           <h1>超声报告语音智能填充助手</h1>
-          <p className="subtitle">主窗口负责生成报告；先搭建录音/转写交互框架，后续接入讯飞实时转写与脚本模拟。</p>
+          <p className="subtitle">模板选择 · 口述整理 · 草稿审核 · 桌面录入。浏览器使用规则预览，真实语音与模型调用需配置桌面端。</p>
         </div>
         <StatusBadge status={status} />
       </header>
